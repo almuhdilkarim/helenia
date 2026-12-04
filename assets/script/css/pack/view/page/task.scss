@@ -1,0 +1,68 @@
+/**
+ * item task.
+ *
+ * deffers style for item assignment posttype.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+@import "../../core/_init.scss";
+@import "../part/wrap.scss";
+@import "../part/pane.scss";
+@import "../part/meet.scss";
+@import "../part/pond.scss";
+@import "../base/load.scss";
+
+
+
+body[data-kind="task"] {
+
+    #postnav {
+        
+        .icon svg{
+            color: var(--prime3-color);
+        }
+
+        .buto.active,
+        .buto:hover{
+            border: 1px solid var(--prime3-color);
+            transition: border 0.25s ease;
+
+            svg, .text{
+                color: var(--prime3-color);
+                transition: color 0.25s ease;
+            }
+        }
+    }
+
+
+    #summary{
+
+        .subhead svg {
+            color: var(--prime1-color);
+        }
+
+        #events{
+
+            .start svg{
+                color: var(--prime2-color);
+            }
+
+            .close svg{
+                color: var(--notife-error);
+            }
+        }
+    }
+
+
+    #module, #forums {
+        transition: opacity 0s ease;
+    }
+}
+
+

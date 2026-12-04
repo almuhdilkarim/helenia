@@ -1,0 +1,83 @@
+/**
+ * part meet.
+ *
+ * deffers sylabus or course plan stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+@media only screen and (max-width: 1024px) {
+
+    body[data-mobi="meet"] {
+        max-height: 100vh;
+        overflow: hidden;
+
+        #session .meet{
+            opacity: 1;
+            width: 90%;
+            bottom: 6em;
+            z-index: 10;
+            height: 70vh;
+            position: fixed;
+            overflow: hidden;
+            max-height: 70vh;
+            border-radius: .5em;
+            background-color: var(--based3-color);
+
+            .subhead {
+                padding: 0 1em;
+                position: sticky;
+                margin-bottom: 0;
+                align-items: center;
+                border-bottom: var(--borde1-model);
+                background-color: var(--based2-color);
+
+                .icon{
+                    padding: .75em;
+                }
+            }
+
+            .subside{
+                gap: 2%;
+                width: 100%;
+                display: grid;
+                padding: 1em 0;
+                position: absolute;
+                overflow-y: scroll;
+                height: calc( 70vh - 60px );
+                grid-template-columns: 48% 48%;
+
+                .item{
+                    padding: .75em 1.5em;
+                }
+
+                a {
+                    color: var(--light1-color);
+                }   
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 576px) {
+
+    body[data-mobi="meet"] {
+
+        #session .meet{
+
+            .subside{
+                gap: 0%;
+                display: grid;
+                padding: 1.5em 1em;
+                grid-template-columns: 100%;
+            }
+        }
+    }
+}
+

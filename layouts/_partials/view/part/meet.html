@@ -1,0 +1,114 @@
+
+<!-- 
+ * part meet.
+ *
+ * populate data and render course plan for helena.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<section class="meet sected">
+	{{- partial "core/misc/pile.html" ( dict "icon" "shield" "label" ( T "courseplan" ) "model" "rtl" ) -}}
+	<ul class="subside">
+		{{- partial "inline/view/sides/session_list.html" . -}}
+	</ul>
+</section>
+
+
+<!-- meet list -->
+{{- define "_partials/inline/view/sides/session_list.html" -}}
+
+	{{- $active := ( .Site.GetPage "section" .Section ).Params.weight -}}
+
+
+	<li class="item flex {{- with .IsHome }} active {{- end -}}">
+		{{- partial "auxe/icon" (dict "type" "calendar" "size" "sm" "view" "icon" ) -}}
+		<a class="infers" href="{{ .Site.BaseURL }}">
+			<p class="text xs gray">{{- T "overview" -}}</p>
+			<p class="text sm bold">{{- .Site.Home.Params.label -}}</p>
+		</a>
+	</li>
+
+	{{- range sort .Site.Sections ".Params.weight" "asc" -}}
+
+	<li class="item list-none {{- with eq $active .Params.weight }} active {{- end -}}">
+		<div class="infers flex-y">
+			{{- partial "auxe/icon" (dict "type" "calendar" "size" "sm" "view" "icon" ) -}}
+			<a class="sesi" href="{{ .RelPermalink }}">
+				<p class="text xs gray">{{ T "session" }} {{ .Params.weight -}}</p>
+				<p class="text sm bold">{{- .Title | htmlUnescape -}}</p>
+			</a>
+		</div>
+		<div class="drop">
+			{{- if eq $active .Params.weight }}
+				{{- partial "inline/view/sides/session_post.html" . -}}
+				{{- partial "inline/view/sides/session_work.html" . -}}
+				{{- partial "inline/view/sides/session_task.html" . -}}
+			{{- end -}}
+		</div>
+	</li>
+	
+	{{- end -}}
+
+{{- end -}}
+
+{{- define "_partials/inline/view/sides/session_post.html" -}}
+
+	{{- $unique := page.Title -}}{{- with ( page.Store.Get "list_post" ) -}}
+	<div class="post">
+		<div class="head text sm bold">{{ T "module" }}</div>
+		<ul class="sublist list-none">
+		{{- range . -}}
+			<li class="flex-y {{ with eq  $unique .Title }} active {{ end }}">
+				<div class="dot"></div>
+				<a class="text sm" href="{{ .RelPermalink }}">{{ .Title }}</a>
+			</li>
+		{{- end -}}
+		</ul>
+	</div>
+	{{- end -}}
+
+{{- end -}}
+
+
+{{- define "_partials/inline/view/sides/session_work.html" -}}
+
+	{{- $unique := page.Title -}}{{- with ( page.Store.Get "list_work" ) -}}
+	<div class="post">
+		<div class="head text sm bold">{{ T "trainig" }}</div>
+		<ul class="sublist list-none">
+		{{- range . -}}
+			<li class="flex-y {{ with eq  $unique .Title }} active {{ end }}">
+				<div class="dot"></div>
+				<a class="text sm" href="{{ .RelPermalink }}">{{ .Title }}</a>
+			</li>
+		{{- end -}}
+		</ul>
+	</div>
+	{{- end -}}
+
+{{- end -}}
+
+
+{{- define "_partials/inline/view/sides/session_task.html" -}}
+
+	{{- $unique := page.Title -}}{{- with ( page.Store.Get "list_task" ) -}}
+	<div class="post">
+		<div class="head text sm bold">{{ T "assignment" }}</div>
+		<ul class="sublist list-none">
+		{{- range . -}}
+			<li class="flex-y {{ with eq  $unique .Title }} active {{ end }}">
+				<div class="dot"></div>
+				<a class="text sm" href="{{ .RelPermalink }}">{{ .Title }}</a>
+			</li>
+		{{- end -}}
+		</ul>
+	</div>
+	{{  end }}
+
+{{- end -}}

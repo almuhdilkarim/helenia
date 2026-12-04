@@ -1,0 +1,28 @@
+{{- define "contents" -}}
+
+    {{- $main_view := .Store.Get "post_view" -}}
+    {{- $pane_view := .Store.Get "pane_view" -}}
+    {{- $side_view := .Store.Get "post_side" -}}
+    {{- $page_data := .Store.Get "post_data" -}}
+    
+    <main id="columns" class="wrap">
+        <nav id="session" class="sidebar">
+            {{- partial "view/part/meet.html" . -}}
+        </nav>
+        <div id="modular" class="dividers">
+            <div id="banners" class="posthead">
+                {{- partial "view/part/hero.html" . -}}
+                {{- partial "core/pool/lang.html" . -}}
+            </div>
+            <div id="context" class="dividers">
+                <article id="content" class="paginat">
+                    {{- partial $pane_view $page_data -}}
+                    {{- partial $main_view $page_data -}}
+                </article>
+                <section id="navpage" class="sidebar">
+                    {{- partial "view/side/item" $page_data -}}
+                </section>
+            </div>
+        </div>
+    </main>
+{{- end -}}

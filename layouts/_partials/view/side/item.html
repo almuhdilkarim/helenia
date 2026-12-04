@@ -1,0 +1,55 @@
+
+<!-- 
+ * part pond.
+ *
+ * populate data and call core block for helena course sidebar .
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+<!-- user main data -->
+{{ partial "view/part/tutor" . }}
+
+
+
+<!-- post post type -->
+<section id="pool-post" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "layers" "label" ( T "module" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/pool/post" ( dict "name" page.Title "data" ( .Store.Get "list_post" ) "icon" "book" ) -}}
+    </div>
+</section>
+
+
+
+<!-- task post type -->
+<section id="pool-work" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "upload-cloud" "label" ( T "assignment" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/pool/post" ( dict "name" page.Title "data" ( .Store.Get "list_task" ) "icon" "upload-cloud" ) -}}
+    </div>
+</section>
+
+
+
+<!-- work post type -->
+<section id="pool-task" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "git-pull-request" "label" ( T "training" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/pool/post" ( dict "name" page.Title "data" ( .Store.Get "list_work" ) "icon" "git-pull-request" ) -}}
+    </div>
+</section>
+
+

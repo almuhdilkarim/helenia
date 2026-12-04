@@ -1,0 +1,22 @@
+
+{{- define "contents" -}}
+<main id="columns" class="wrap dividers">
+    <nav id="session" class="sidebar">
+        {{- partial "view/part/meet.html" . -}}
+    </nav>
+    <div id="modular" class="dividers">
+        <div id="banners" class="posthead">
+            {{- partial "view/part/hero.html" . -}}
+            {{- partial "core/pool/lang.html" . -}}
+        </div>
+        <div id="context" class="dividers">
+            <article id="content" class="paginat">
+                {{- partial "view/page/land.html" . -}}
+            </article>
+            <section id="navpage" class="sidebar">
+                {{- partial "view/side/land" . -}}
+            </section>
+        </div>
+    </div>
+</main>
+{{- end -}}

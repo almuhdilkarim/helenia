@@ -1,0 +1,97 @@
+/**
+ * part desc.
+ *
+ * deffers home sidebar stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+#navpage{
+
+    #overals {
+        li:nth-child(1) svg{
+            color: var(--notife-infor);
+        }
+
+        li:nth-child(2) svg{
+            color: var(--notife-warns);
+        }
+    }
+
+
+    #counter {
+
+        .subhead svg{
+            color: var(--prime3-color);
+        }
+
+        .subside {
+
+            li {
+                &:nth-child(1) .pine{
+                    background-color: var(--notife-doned);
+                }
+                &:nth-child(2) .pine{
+                    background-color: var(--notife-infor);
+                }
+                &:nth-child(3) .pine{
+                    background-color: var(--notife-warns);
+                }
+
+                .meta .role {
+                    display: none;
+                }
+            }
+        }
+    }
+
+
+
+    #require .subhead svg{
+        color: var(--prime4-color);
+    }
+
+
+    #provide .subhead svg{
+        color: var(--prime6-color);
+    }
+
+
+    #contrib .subhead svg{
+        color: var(--prime2-color);
+    }
+
+
+    #takings {
+        right: 2em;
+        bottom: 2em;
+        position: fixed;
+        background-color: #ff5400;
+        
+        .text, svg{
+            color: var(--light1-color);
+        }
+
+        .text{
+            font-size: .87em;
+        }
+
+        svg{
+            width: 1.45em;
+            height: 1.45em;
+        }
+
+        &:hover{
+            .text{
+                padding-left: .4em;
+                transition: padding-left .2s ease;
+            }
+        }
+    }
+} 

@@ -1,0 +1,21 @@
+<!-- 
+ * item eval.
+ *
+ * render model for eval post type.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{ $lease := ( time.AsTime .Params.lease ).Unix }}
+{{ $close := ( time.AsTime .Params.close ).Unix }}
+
+<article id="context">
+    <div id="page-info" class="page eval"></div>
+    <div id="page-main" class="timestamp" data-lease="{{  $lease  }}" data-close="{{  $close  }}">
+        {{- partial "inline/view/item/task_main.html" . -}}
+    </div>
+</article>

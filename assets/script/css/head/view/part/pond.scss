@@ -1,0 +1,65 @@
+/**
+ * part pond.
+ *
+ * critical style for item sidebar stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+#navpage{
+    .pool.main {
+        width: 0;
+        height: 0;
+        opacity: 0;
+        z-index: -2;
+        position: fixed;
+        overflow: hidden;
+    }
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+   
+
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+
+    #navpage{
+        .pool.main{
+            opacity: 1;
+            z-index: 0;
+            width: 100%;
+            height: auto;
+            position: relative;
+        }
+    }
+}

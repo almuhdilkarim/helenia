@@ -1,2 +1,2 @@
 # helena
-Course Hugo Static Website Generator
+yuros course engine

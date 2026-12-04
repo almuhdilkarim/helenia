@@ -1,0 +1,36 @@
+# helena parameter configuration
+
+devel:
+  name: "gravite"
+  devs: "Al Muhdil Karim"
+  link: "https://learn.yuros.org/"
+
+
+agency:
+  name: "gravite"
+  logo: "image/logo.png"
+  link: "https://github.com/rozard-course"
+
+
+author:
+  role: "lecture"
+  name: "Al Muhdil Karim"
+  pict: "image/user.jpg"
+  link: "https://github.com/almuhdilkarim"
+
+
+system:
+  index: "https://course.yuros.org/"
+  media: secure 
+
+
+timers:
+  post: "switch"
+  task: "toggle"
+  work: "toggle"
+  eval: "toggle"
+
+
+support:
+  report: https://academy.yuros.org/report
+  contact: https://academy.yuros.org/contact

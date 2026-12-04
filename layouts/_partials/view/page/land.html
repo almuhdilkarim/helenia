@@ -1,0 +1,53 @@
+
+<!-- 
+ * land main.
+ *
+ * render model for main home page.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<!-- submit assignment -->
+<section id="objective" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "tag" "label" ( T "objective" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/part/desc.html" . -}}
+    </div>
+</section>
+
+
+
+
+<!-- checks -->
+{{ $room := slice }}
+{{- range .Params.class -}}{{ $name := printf "Class %s" .room }}
+    {{ $room = $room | append ( dict "size" .size "head" $name "text" "capacity" )  }}
+{{- end -}}
+
+<section id="capacity" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "table" "label" ( T "classroom" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/card/numb.html" $room -}}
+    </div>
+</section>
+
+
+
+<!-- submit assignment -->
+<section id="objective" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "bookmark" "label" ( T "information" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/part/page.html" . -}}
+    </div>
+</section>

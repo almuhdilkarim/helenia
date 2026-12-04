@@ -1,0 +1,20 @@
+title: helena
+baseURL: https://gravite.org/
+enableGitInfo: true
+summaryLength: 10000
+pygmentsUseClasses: true
+defaultContentLanguage: id
+
+languages:
+  id:
+    disabled: false
+    languageCode: 'id-ID'
+    languageDirection: ''
+    languageName: 'Bahasa'
+    weight: 0
+  en:
+    disabled: false
+    languageCode: 'en-US'
+    languageDirection: ''
+    languageName: 'English'
+    weight: 1

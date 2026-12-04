@@ -1,0 +1,115 @@
+/**
+ * item post.
+ *
+ * deffers style for item module posttype.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+@import "../../core/_init.scss";
+@import "../part/wrap.scss";
+@import "../part/pane.scss";
+@import "../part/meet.scss";
+@import "../part/pond.scss";
+@import "../base/load.scss";
+
+
+body[data-kind="post"] {
+
+    #postnav {
+
+        .icon svg{
+            color: var(--prime2-color);
+        }
+
+        .buto.active,
+        .buto:hover{
+            border: 1px solid var(--prime2-color);
+            transition: border 0.25s ease;
+
+            svg, .text{
+                color: var(--prime2-color);
+                transition: color 0.25s ease;
+            }
+        }
+    }
+
+    #module, #forums {
+        transition: opacity 0s ease;
+    }
+
+    #forums {
+        margin-top: 1em;
+    }
+}
+
+
+body[open-chat="open"] {
+
+    #papers{
+        opacity: 0;
+        z-index: -1;
+        position: absolute;
+    }
+
+
+    #forums {
+        opacity: 1;
+        z-index: 1;
+        position: relative;
+    }
+
+
+    #open-chat{
+        border: 1px solid var(--prime4-color);
+        transition: border 0.5s ease;
+
+        svg, .text {
+            color: var(--prime4-color);
+        }
+        .text{
+            transition: border 0.5s ease;
+        }
+    }   
+}
+
+
+body[open-read="open"] {
+
+
+    #session, #navpage {
+        width: 0;
+        opacity: 0;
+        z-index: -5;
+        position: absolute;
+        transition: opacity 0.25s ease;
+    }
+
+
+    #modular, #content {
+        width: 100%;
+        grid-column: span 2;
+        transition: width 0.25s ease;
+    }
+
+
+    #banners, #content{
+        width: 60%;
+        margin: auto;
+        transition: width 0.5s ease;
+    }
+
+    #open-read{
+        border: 1px solid var(--prime4-color);
+
+        svg, .text {
+            color: var(--prime4-color);
+        }
+    }   
+}
+
+

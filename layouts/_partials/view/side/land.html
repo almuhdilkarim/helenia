@@ -1,0 +1,78 @@
+<!-- 
+ * land side.
+ *
+ * render sidebar for  home page.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<!-- status render  -->
+<section id="overals" class="sector">
+    <div class="subside">
+        {{- partial "core/card/main.html" (.Store.Get "stat_post") -}}
+    </div>
+</section>
+
+
+<!-- counter render  -->
+<section id="counter" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "activity" "label" ( T "activity" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/card/dots.html" (.Store.Get "cont_post") -}}
+    </div>
+</section>
+
+
+<!-- require render -->
+<section id="require" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "layers" "label" ( T "requirement" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/card/icov.html" .Params.require -}}
+    </div>
+</section>
+
+
+<!-- pubs render -->
+<section id="provide" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "shield" "label" ( T "publisher" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/user/agen.html" . -}}
+    </div>
+</section>
+
+
+<!-- team render -->
+<section id="contrib" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "users" "label" ( T "contributor" )  ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/user/cont.html" . -}}
+    </div>
+</section>
+
+
+<!-- start learn -->
+{{- $locks_find := 0 -}}
+<section id="takings" class="sector">
+
+    {{- range .Site.RegularPages -}}
+        {{- if and ( strings.Contains .Path "/post/" ) ( eq $locks_find 0 ) -}}
+            {{- $meet := ( dict "uniq" "take-page" "icon" "user-plus" "text" "Start Learning" "size" "lg" "link" .RelPermalink ) -}}
+            {{- partial "core/misc/buto.html" $meet -}}
+            {{- $locks_find = 1 -}}
+        {{- end -}}
+    {{- end -}}
+    
+</section>

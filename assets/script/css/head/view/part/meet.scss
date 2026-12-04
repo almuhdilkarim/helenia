@@ -1,0 +1,172 @@
+/**
+ * part meet.
+ *
+ * critical sylabus or course plan stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+.meet {
+    opacity: 0;
+    z-index: -2;
+    position: fixed;
+    
+    .core.misc.pile {
+        margin-bottom: 1rem;
+            svg {
+            color: var(--prime5-color);
+        }
+    }
+   
+    .subside {
+        margin-inline-start: 0;
+    
+        .item {
+            gap: 1.35em;
+            padding: 1.2rem 0rem;
+            align-items: start;
+            border-bottom: var(--borde1-model);
+
+            p {
+                line-height: 1.5;
+            }
+
+            .infers{
+                width: 100%;
+            }
+
+            &:hover {
+                .infers .sesi {
+                    padding-left: .4em;
+                    transition: padding-left 0.25s ease;
+                }
+
+                svg{
+                    color: var(--prime5-color);
+                }
+            }
+
+            .drop {
+                display: none;
+            }
+
+            svg{
+                color: var(--light3-color);
+            }
+        }
+
+        .item.active{
+
+            svg{
+                color: var(--prime5-color);
+            }
+        }
+    }
+}
+
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+
+    .meet{
+        opacity: 1;
+        z-index: 0;
+        position: relative;
+
+        .item.active{
+            .drop {
+                display: block;
+                margin-top: 1em;
+               
+                .head {
+                    padding: .5em 0;
+                    border-top: var(--borde1-model);
+                }
+
+                .post, .post .head {
+                    margin: .5em 0;
+                }
+
+                .sublist{
+                    border-left: var(--borde1-model);
+                    margin-left: 1.5em;
+                }
+
+                .sublist li {
+                    margin-block: 1em;
+                    padding-left: 1.25em;
+                }
+
+                .sublist li.active a{
+                    color: var(--light1-color);
+                }
+
+                .sublist a{
+                    color: var(--light5-color);
+                }
+
+                .sublist .dot {
+                    height: 7px;
+                    width: 7px;
+                    border-radius: 50px;
+                    margin-left: -1.5em;
+                    margin-right: .4em;
+                    background-color: var(--light6-color);
+                }
+
+                .sublist li.active .dot {
+                    background-color: var(--prime5-color);
+                }
+            }
+        }
+    }
+}
+
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+
+    .meet {
+        .item.active > .drop{
+            display: none;
+        }
+    }
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}
+
+
